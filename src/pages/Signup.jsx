@@ -12,9 +12,10 @@ const Signup = () => {
         email: '',
         password: '',
         confirmPassword: '',
-        role: 'student' // Default role
+        role: 'student'
     });
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState('');
     const { login } = useAuth();
     const navigate = useNavigate();
 
@@ -24,13 +25,48 @@ const Signup = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
+
+        if (formData.password !== formData.confirmPassword) {
+            setError('Passwords do not match');
+            return;
+        }
+
+        if (formData.password.length < 6) {
+            setError('Password must be at least 6 characters');
+            return;
+        }
+
         setIsLoading(true);
-        // Simulate API call
-        setTimeout(() => {
-            login({ email: formData.email, role: formData.role, name: formData.name });
+
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/signup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name: formData.name,
+                    email: formData.email,
+                    password: formData.password,
+                    role: formData.role
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Signup failed');
+            }
+
+            localStorage.setItem('token', data.token);
+            login({ email: data.user.email, role: data.user.role, name: data.user.name, id: data.user.id });
             navigate('/dashboard');
+        } catch (err) {
+            setError(err.message || 'An error occurred during signup');
+        } finally {
             setIsLoading(false);
-        }, 1500);
+        }
     };
 
     return (
@@ -59,6 +95,11 @@ const Signup = () => {
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-6">
+                        {error && (
+                            <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-lg text-destructive text-sm">
+                                {error}
+                            </div>
+                        )}
                         <div className="grid grid-cols-3 gap-4 mb-4">
                             <button
                                 type="button"
@@ -134,6 +175,21 @@ const Signup = () => {
                                         type="password"
                                         placeholder="Create a password"
                                         value={formData.password}
+                                        onChange={handleChange}
+                                        required
+                                        className="pl-10 bg-secondary/30 border-border/50 focus:bg-background"
+                                    />
+                                </div>
+                            </div>
+                            <div className="space-y-2">
+                                <label className="text-sm font-medium leading-none">Confirm Password</label>
+                                <div className="relative">
+                                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Input
+                                        name="confirmPassword"
+                                        type="password"
+                                        placeholder="Confirm your password"
+                                        value={formData.confirmPassword}
                                         onChange={handleChange}
                                         required
                                         className="pl-10 bg-secondary/30 border-border/50 focus:bg-background"

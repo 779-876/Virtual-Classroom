@@ -1,106 +1,53 @@
 @import "tailwindcss";
 
+/* ================= THEME VARIABLES ================= */
 @theme {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
   --radius: var(--radius);
 }
 
 @layer base {
   :root {
-    /* #F5F5F0 - Background */
     --background: 60 14% 95%;
-    /* Dark text for contrast */
     --foreground: 142 18% 10%;
 
-    /* White for cards to stand out on the beige/grey background */
     --card: 0 0% 100%;
     --card-foreground: 142 18% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 142 18% 10%;
-
-    /* #5D866C - Primary Green */
     --primary: 142 18% 45%;
     --primary-foreground: 0 0% 100%;
 
-    /* #E6D8C3 - Secondary Beige */
     --secondary: 36 38% 83%;
     --secondary-foreground: 142 18% 10%;
 
-    /* #E6D8C3 - Muted (same as secondary or lighter) */
-    --muted: 36 38% 90%;
-    --muted-foreground: 142 18% 40%;
-
-    /* #C2A68C - Accent Tan */
-    --accent: 29 31% 65%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    /* Borders using the accent or a subtle version of it */
-    --border: 29 31% 80%;
-    --input: 29 31% 80%;
-    --ring: 142 18% 45%;
-
     --radius: 0.75rem;
-    /* Slightly more rounded for a modern feel */
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 84% 4.9%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 94.1%;
+  /* ⚠️ Plain CSS ONLY – NO @apply */
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
 }
 
+/* ================= ANIMATIONS ================= */
 @keyframes blob {
   0% {
     transform: translate(0px, 0px) scale(1);
   }
-
   33% {
     transform: translate(30px, -50px) scale(1.1);
   }
-
   66% {
     transform: translate(-20px, 20px) scale(0.9);
   }
-
   100% {
     transform: translate(0px, 0px) scale(1);
   }

@@ -23,7 +23,7 @@ const Sidebar = () => {
     const teacherLinks = [
         { name: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard' },
         { name: 'Live Class', icon: <Video className="w-5 h-5" />, href: '/live-classes' },
-        { name: 'Upload Content', icon: <BookOpen className="w-5 h-5" />, href: '/content-upload' },
+        { name: 'Upload Materials', icon: <BookOpen className="w-5 h-5" />, href: '/materials' },
         { name: 'Create Assessment', icon: <GraduationCap className="w-5 h-5" />, href: '/assessment-builder' },
         { name: 'Assignments', icon: <FileText className="w-5 h-5" />, href: '/assignments-manage' },
         { name: 'Attendance', icon: <Users className="w-5 h-5" />, href: '/attendance' },
@@ -32,7 +32,7 @@ const Sidebar = () => {
     const studentLinks = [
         { name: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" />, href: '/dashboard' },
         { name: 'Live Class', icon: <Video className="w-5 h-5" />, href: '/live-classes' },
-        { name: 'My Courses', icon: <BookOpen className="w-5 h-5" />, href: '/courses' },
+        { name: 'Materials', icon: <BookOpen className="w-5 h-5" />, href: '/materials' },
         { name: 'Assignments', icon: <FileText className="w-5 h-5" />, href: '/assignments' },
         { name: 'Assessments', icon: <GraduationCap className="w-5 h-5" />, href: '/assessments' },
         { name: 'Attendance', icon: <Users className="w-5 h-5" />, href: '/attendance' },

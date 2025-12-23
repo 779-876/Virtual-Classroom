@@ -13,12 +13,16 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [token, setToken] = useState(null)
 
   useEffect(() => {
     // Check if user is logged in (e.g., from localStorage or API)
     const storedUser = localStorage.getItem('user')
-    if (storedUser) {
+    const storedToken = localStorage.getItem('token')
+    
+    if (storedUser && storedToken) {
       setUser(JSON.parse(storedUser))
+      setToken(storedToken)
     }
     setLoading(false)
   }, [])
@@ -30,14 +34,18 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => {
     setUser(null)
+    setToken(null)
     localStorage.removeItem('user')
+    localStorage.removeItem('token')
   }
 
   const value = {
     user,
+    token,
     login,
     logout,
-    loading
+    loading,
+    isAuthenticated: !!user && !!token
   }
 
   return (
